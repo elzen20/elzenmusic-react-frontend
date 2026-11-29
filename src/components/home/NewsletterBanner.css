@@ -1,0 +1,108 @@
+.newsletter-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 20px;
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid rgba(224, 184, 102, 0.65);
+  border-radius: 20px;
+  background: #041d1b;
+  color: #fff3d4;
+  text-align: center;
+}
+
+.newsletter-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-position: center;
+  background-size: cover;
+}
+
+.newsletter-background::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: rgba(1, 21, 20, 0.76);
+}
+
+.newsletter-background video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.newsletter-content {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.newsletter-eyebrow {
+  color: #e8c77d;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.newsletter-content h2 {
+  color: #f9e5ad;
+  font-family: Georgia, serif;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.newsletter-form {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  text-align: left;
+  box-shadow: none;
+}
+
+.newsletter-form > label:first-child {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.newsletter-form input[type="email"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e8c77d;
+  border-radius: 8px;
+  background: #fff;
+  color: #17241d;
+}
+
+.newsletter-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.newsletter-consent input {
+  flex: 0 0 auto;
+  margin-top: 3px;
+}
+
+.newsletter-form button {
+  margin-top: 16px;
+  border: 1px solid #f8efcd;
+  border-radius: 999px;
+  background: #e8c77d;
+  color: #061c10;
+}
+
+.newsletter-form a {
+  color: #f9e5ad;
+  text-decoration: underline !important;
+}
+
+.newsletter-privacy,
+.newsletter-status {
+  margin: 12px 0 0;
+  font-size: 0.8rem;
+  text-align: center;
+}

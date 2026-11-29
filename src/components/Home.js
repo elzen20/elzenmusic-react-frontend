@@ -4,7 +4,7 @@ import Visualizer from "./home/Visualizer";
 import News from "./home/News";
 import Releases from "./home/Releases";
 import Bio from "./home/Bio";
-import EmailForm from "./Form";
+import NewsletterBanner from "./home/NewsletterBanner";
 import "../App.css";
 import PromoModal from "./PromoModal";
 function Home() {
@@ -22,9 +22,7 @@ function Home() {
             <Visualizer/>
           {/* Bio */}
             <Bio/>
-            {/* <div className=".d-none .d-sm-block">
-            <EmailForm />
-            </div> */}
+            <NewsletterBanner />
             
           </Col>
           {/* Lanzamientos */}

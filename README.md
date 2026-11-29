@@ -17,6 +17,35 @@ Infraestructure:
 - Firestore
 - Firebase
 
+### Newsletter
+
+The website's newsletter form is disabled by default. Before enabling it, review
+the current production Firestore rules and all database consumers. The proposed
+`firestore.newsletter.rules` allows public reads of `tablatura`, validates
+anonymous newsletter submissions, and denies client reads, updates and deletes
+of subscribers; it is not configured for deployment. Rules are additive: adding
+this collection rule alongside an existing broad allow rule will not protect it.
+Test the complete rules in the Firestore emulator and publish them only after
+reviewing their effect on existing clients. Verify that anonymous reads of
+`newsletter_subscribers` are denied before collecting addresses.
+
+For spam mitigation, register the web app with Firebase App Check using
+reCAPTCHA Enterprise and set `REACT_APP_RECAPTCHA_ENTERPRISE_SITE_KEY` to its
+public site key in the deployment environment. Deploy the site with the form
+still disabled and check App Check metrics before enforcing it for Firestore;
+enforcement affects all clients of that database. The production reCAPTCHA key
+must allow the site's domains; use a separate debug setup for local development.
+App Check helps reduce abuse but does not replace rate limiting or eliminate
+spam. Review reCAPTCHA quotas and possible charges.
+
+After confirming the database is protected and App Check is working, set
+`REACT_APP_NEWSLETTER_ENABLED=true` and rebuild. The production GitHub Actions
+workflow enables the form and requires the public site key in the `prod`
+environment variable `REACT_APP_RECAPTCHA_ENTERPRISE_SITE_KEY`. The form remains
+disabled if the site key is absent. It only records subscriptions; it does not
+send email or deduplicate addresses. Handle unsubscribe and deletion requests
+from the contact page manually.
+
 
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).

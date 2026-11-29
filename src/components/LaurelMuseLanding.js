@@ -1,25 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { analytics, logEvent } from "../js/firebase";
+import useMediaQuery from "../hooks/useMediaQuery";
 import "./LaurelMuseLanding.css";
 
 const RELEASE_TIME = new Date("2027-01-22T00:00:00-06:00").getTime();
 const PRESAVE_URL = "https://push.fm/ps/n3dll7o3";
 const MEDIA_PATH = `${process.env.PUBLIC_URL}/images/modal-promo`;
-
-function useMediaQuery(query) {
-  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
-
-  useEffect(() => {
-    const media = window.matchMedia(query);
-    const updateMatches = () => setMatches(media.matches);
-    updateMatches();
-    media.addEventListener("change", updateMatches);
-    return () => media.removeEventListener("change", updateMatches);
-  }, [query]);
-
-  return matches;
-}
 
 function getTimeRemaining(now) {
   const seconds = Math.max(0, Math.ceil((RELEASE_TIME - now) / 1000));
