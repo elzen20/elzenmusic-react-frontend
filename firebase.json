@@ -11,6 +11,22 @@
     ],
     "rewrites": [
       {
+        "source": "/red-ocean",
+        "destination": "/red-ocean.html"
+      },
+      {
+        "source": "/red-ocean/",
+        "destination": "/red-ocean.html"
+      },
+      {
+        "source": "/spotify-gate",
+        "destination": "/spotify-gate.html"
+      },
+      {
+        "source": "/spotify-gate/",
+        "destination": "/spotify-gate.html"
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }

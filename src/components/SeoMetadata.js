@@ -3,13 +3,16 @@ import { useLocation } from "react-router-dom";
 
 const SITE_URL = "https://elzenmusic.com";
 const CAMPAIGN_IMAGE = `${SITE_URL}/images/covers/red_ocean.jpg`;
+const LAUREL_METADATA = {
+  title: "Laurel Muse — Elzen | Guitarra instrumental",
+  description:
+    "Descubre Laurel Muse, una pieza de guitarra instrumental de Elzen inspirada en la naturaleza.",
+  image: `${SITE_URL}/images/covers/laurel-muse.jpg`,
+  canonicalPath: "/",
+};
 
 const PAGE_METADATA = {
-  "/": {
-    title: "Red Ocean — Elzen | Guitarra jazz y flamenco",
-    description:
-      "Escucha Red Ocean, el lanzamiento de Elzen, y descubre su guitarra con influencias de jazz y flamenco. Artista de Torreón, México.",
-  },
+  "/": LAUREL_METADATA,
   "/website": {
     title: "Elzen Music | Guitarrista y músico de Torreón",
     description:
@@ -34,9 +37,15 @@ const PAGE_METADATA = {
     title: "Red Ocean — Elzen | Guitarra jazz y flamenco",
     description:
       "Escucha Red Ocean y descubre la música de Elzen, guitarrista de Torreón con influencias de jazz y flamenco.",
-    canonicalPath: "/",
+    canonicalPath: "/red-ocean",
     noindex: true,
   },
+  "/red-ocean": {
+    title: "Red Ocean — Elzen | Guitarra jazz y flamenco",
+    description:
+      "Escucha Red Ocean y descubre la música de Elzen, guitarrista de Torreón con influencias de jazz y flamenco.",
+  },
+  "/laurel-muse": LAUREL_METADATA,
 };
 
 function setMeta(attribute, key, content) {
@@ -53,10 +62,11 @@ function SeoMetadata() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const metadata = PAGE_METADATA[pathname];
+    const normalizedPath = pathname.replace(/\/+$/, "") || "/";
+    const metadata = PAGE_METADATA[normalizedPath];
     if (!metadata) return;
 
-    const canonicalUrl = `${SITE_URL}${metadata.canonicalPath || pathname}`;
+    const canonicalUrl = `${SITE_URL}${metadata.canonicalPath || normalizedPath}`;
     document.title = metadata.title;
 
     setMeta("name", "description", metadata.description);
@@ -64,10 +74,10 @@ function SeoMetadata() {
     setMeta("property", "og:title", metadata.title);
     setMeta("property", "og:description", metadata.description);
     setMeta("property", "og:url", canonicalUrl);
-    setMeta("property", "og:image", CAMPAIGN_IMAGE);
+    setMeta("property", "og:image", metadata.image || CAMPAIGN_IMAGE);
     setMeta("name", "twitter:title", metadata.title);
     setMeta("name", "twitter:description", metadata.description);
-    setMeta("name", "twitter:image", CAMPAIGN_IMAGE);
+    setMeta("name", "twitter:image", metadata.image || CAMPAIGN_IMAGE);
 
     let canonical = document.head.querySelector('link[rel="canonical"]');
     if (!canonical) {

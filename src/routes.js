@@ -9,6 +9,7 @@ import Completion from "./components/Completion";
 import Contact from "./components/Contact";
 import PrivacyPolicy from "./components/PrivacyPolicy";
 import SpotifyGateLanding from "./components/SpotifyGateLanding";
+import LaurelMuseLanding from "./components/LaurelMuseLanding";
 import App from "./App";
 
 const AppRoutes = (props) => (
@@ -17,7 +18,7 @@ const AppRoutes = (props) => (
       <Route
         exact
         path="/"
-        element={<SpotifyGateLanding {...props} />}
+        element={<LaurelMuseLanding />}
       />
       <Route
         exact
@@ -64,6 +65,14 @@ const AppRoutes = (props) => (
         exact
         path="/spotify-gate"
         element={<SpotifyGateLanding {...props} />}
+      />
+      <Route
+        path="/red-ocean"
+        element={<SpotifyGateLanding {...props} />}
+      />
+      <Route
+        path="/laurel-muse"
+        element={<LaurelMuseLanding />}
       />
     </Routes>
   </App>

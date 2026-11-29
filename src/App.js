@@ -9,8 +9,10 @@ import SeoMetadata from "./components/SeoMetadata";
 function App(props) {
   const { children } = props;
   const location = useLocation();
+  const pathname = location.pathname.replace(/\/+$/, "") || "/";
   const hideLayout =
-    location.pathname === "/" || location.pathname === "/spotify-gate";
+    pathname === "/" || pathname === "/spotify-gate" ||
+    pathname === "/red-ocean" || pathname === "/laurel-muse";
   
   return (
     <div>

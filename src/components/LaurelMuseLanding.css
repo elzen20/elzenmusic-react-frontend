@@ -1,0 +1,195 @@
+.laurel-page {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px clamp(24px, 6vw, 100px);
+  overflow: hidden;
+  background: #041d1b;
+  color: #fff3d4;
+}
+
+.laurel-background,
+.laurel-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.laurel-background {
+  background-position: center;
+  background-size: cover;
+}
+
+.laurel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.laurel-overlay {
+  background: linear-gradient(90deg, rgba(1, 21, 20, 0.75), rgba(1, 21, 20, 0.08) 72%);
+}
+
+.laurel-panel {
+  box-sizing: border-box;
+  width: min(100%, 460px);
+  padding: 32px;
+  border: 1px solid rgba(224, 184, 102, 0.65);
+  border-radius: 20px;
+  background: rgba(3, 26, 24, 0.72);
+  text-align: center;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+}
+
+.laurel-eyebrow {
+  margin: 0 0 8px;
+  color: #e8c77d;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.laurel-panel h1 {
+  margin: 0;
+  color: #f9e5ad;
+  font-family: Georgia, serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.05;
+}
+
+.laurel-description {
+  margin: 14px 0 20px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.laurel-release {
+  margin: 0 0 14px;
+  color: #f7e2ae;
+  font-size: 0.95rem;
+}
+
+.laurel-release span {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.75rem;
+}
+
+.laurel-countdown {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 18px);
+  margin: 0 0 22px;
+}
+
+.laurel-countdown-unit {
+  min-width: 52px;
+  display: flex;
+  flex-direction: column;
+}
+
+.laurel-countdown-value {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.laurel-countdown-label {
+  margin-top: 4px;
+  color: #e8c77d;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.laurel-primary,
+.laurel-secondary {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  border-radius: 999px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.laurel-primary {
+  padding: 14px 18px;
+  border: 1px solid #f8efcd;
+  background: #1db954;
+  color: #061c10;
+  font-size: 1.05rem;
+}
+
+.laurel-primary:hover {
+  background: #27d163;
+  color: #061c10;
+}
+
+.laurel-secondary {
+  margin-top: 12px;
+  padding: 10px 18px;
+  border: 1px solid rgba(232, 199, 125, 0.65);
+  background: rgba(2, 19, 18, 0.72);
+  color: #fff3d4;
+  font-size: 0.9rem;
+}
+
+.laurel-secondary:hover {
+  background: rgba(16, 54, 46, 0.9);
+  color: #fff3d4;
+}
+
+.laurel-privacy {
+  display: inline-block;
+  margin-top: 12px;
+  color: #fff3d4;
+  font-size: 0.75rem;
+}
+
+.laurel-privacy:hover {
+  color: #f9e5ad;
+}
+
+.laurel-primary:focus-visible,
+.laurel-secondary:focus-visible,
+.laurel-privacy:focus-visible {
+  outline: 3px solid #fff3d4;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .laurel-page {
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+  }
+
+  .laurel-overlay {
+    background: linear-gradient(180deg, rgba(1, 21, 20, 0.04) 20%, rgba(1, 21, 20, 0.65) 100%);
+  }
+
+  .laurel-panel {
+    max-width: 440px;
+    padding: 20px 18px;
+    background: rgba(3, 26, 24, 0.82);
+  }
+
+  .laurel-panel h1 {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+  }
+
+  .laurel-description {
+    margin: 8px 0 12px;
+    font-size: 0.9rem;
+  }
+
+  .laurel-countdown {
+    margin-bottom: 14px;
+  }
+}
